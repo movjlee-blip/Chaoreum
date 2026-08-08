@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>차오름학원 입학 상담 신청</title>
+<style>
+*{box-sizing:border-box}
+:root{--burgundy:#7b1e32;--dark:#641628;--light:#f8eef1;--border:#ddd;--text:#222;--bg:#f5f6f8}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif}
+.container{width:100%;max-width:620px;margin:40px auto;padding:0 20px}
+.header{text-align:center;margin-bottom:30px}.header h1{margin:0 0 8px;font-size:26px;color:var(--burgundy)}.header p{margin:0;color:#777;font-size:14px}
+.card{background:#fff;border-radius:18px;padding:36px 32px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.progress{display:flex;margin-bottom:35px}.progress-item{flex:1;text-align:center;position:relative;color:#aaa;font-size:12px}.progress-item.active,.progress-item.completed{color:var(--burgundy);font-weight:700}.progress-item:not(:last-child):after{content:"";position:absolute;top:10px;left:60%;width:80%;height:1px;background:#ddd}.progress-number{width:21px;height:21px;margin:0 auto 7px;border-radius:50%;background:#eee;line-height:21px;font-size:11px}.active .progress-number,.completed .progress-number{background:var(--burgundy);color:#fff}
+.page{display:none}.page.active{display:block}h2{margin:0 0 28px;font-size:22px}h3{margin:28px 0 15px;font-size:16px}
+.field{margin-bottom:22px}.field>label:first-child{display:block;margin-bottom:9px;font-size:14px;font-weight:600}.required{color:#b4233c}
+input[type=text],input[type=tel],input[type=number],select,textarea{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--border);border-radius:9px;background:#fff;font-size:14px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--burgundy);box-shadow:0 0 0 3px rgba(123,30,50,.08)}select:disabled{background:#f5f5f5;color:#777}textarea{padding:14px;min-height:120px;resize:vertical}.help{margin-top:7px;color:#888;font-size:12px;line-height:1.5}
+.radio-group,.day-group{display:flex;flex-wrap:wrap;gap:9px}.radio-item,.day-item{position:relative}.radio-item input,.day-item input{position:absolute;opacity:0}.radio-item label,.day-item label{display:flex;align-items:center;justify-content:center;min-width:58px;height:44px;padding:0 16px;border:1px solid #ddd;border-radius:8px;background:#fff;font-size:14px;cursor:pointer}.radio-item input:checked+label,.day-item input:checked+label{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.button-group{display:flex;gap:10px;margin-top:32px}.button-group button{flex:1;height:52px;border:0;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer}.next-btn,.submit-btn{background:var(--burgundy);color:#fff}.prev-btn{background:#f1f1f1;color:#444}
+.hidden{display:none!important}
+.privacy-header{text-align:center;margin-bottom:30px}.privacy-header p{color:#777;font-size:14px;line-height:1.6}.privacy-icon,.success-icon{width:58px;height:58px;margin:0 auto 18px;border-radius:50%;background:var(--burgundy);color:#fff;text-align:center;line-height:58px;font-size:24px}.privacy-all{padding:17px;margin-bottom:12px;border-radius:10px;background:var(--light)}.privacy-box{margin-bottom:12px;border:1px solid #e5e5e5;border-radius:10px;overflow:hidden}.privacy-title{padding:16px}.check-row{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:600}.check-row input{width:18px;height:18px;accent-color:var(--burgundy)}.check-row em{color:#b4233c;font-size:12px;font-style:normal}.privacy-content{padding:16px;border-top:1px solid #eee;background:#fafafa}.privacy-line{display:flex;flex-direction:column;gap:5px;margin-bottom:13px;font-size:12px;line-height:1.5}.privacy-line span{color:#888}.privacy-notice{margin-top:15px;color:#999;font-size:11px;line-height:1.6}
+.test-box,.upload-box{padding:16px;border:1px solid #e5e5e5;border-radius:12px}.upload-box{margin-top:14px;background:var(--light);border-style:dashed}.upload-label{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:8px;background:var(--burgundy);color:#fff;font-size:14px;font-weight:700;cursor:pointer}.file-input{display:none}.file-name{margin-top:10px;color:var(--burgundy);font-size:12px;word-break:break-all}
+.loading{text-align:center;color:#777;font-size:13px;margin-top:12px}.success{display:none;text-align:center;padding:50px 20px}.success p{color:#777;line-height:1.7}
+@media(max-width:600px){.container{margin:0 auto;padding:15px}.card{padding:28px 20px;border-radius:14px}.header h1{font-size:23px}h2{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><h1>차오름학원</h1><p>입학 상담 신청</p></div>
+<div class="card">
+<div class="progress">
+<div class="progress-item active" id="progress0"><div class="progress-number">1</div>약관동의</div>
+<div class="progress-item" id="progress1"><div class="progress-number">2</div>기본정보</div>
+<div class="progress-item" id="progress2"><div class="progress-number">3</div>학업사항</div>
+</div>
+
+<form id="consultForm">
+
+<div class="page active" id="page0">
+<div class="privacy-header"><div class="privacy-icon">✓</div><h2>입학 상담 신청</h2><p>상담 신청을 위해<br>개인정보 수집 및 이용에 동의해주세요.</p></div>
+<div class="privacy-all"><label class="check-row"><input type="checkbox" id="agreeAll"><span>전체 동의합니다.</span></label></div>
+<div class="privacy-box"><div class="privacy-title"><label class="check-row"><input type="checkbox" class="required-agree" id="agreePersonal"><span>개인정보 수집 및 이용 동의 <em>(필수)</em></span></label></div><div class="privacy-content">
+<div class="privacy-line"><strong>수집하는 개인정보</strong><span>학생 이름, 연락처, 학년, 학교, 상담 관련 정보</span></div>
+<div class="privacy-line"><strong>수집 및 이용 목적</strong><span>입학 상담 및 학원 수업 안내</span></div>
+<div class="privacy-line"><strong>보유 및 이용 기간</strong><span>상담 목적 달성 후 지체 없이 파기</span></div>
+</div></div>
+<div class="privacy-box"><div class="privacy-title"><label class="check-row"><input type="checkbox" class="required-agree" id="agreeThird"><span>개인정보 제3자 제공 동의 <em>(필수)</em></span></label></div><div class="privacy-content">
+<div class="privacy-line"><strong>제공받는 자</strong><span>상담 및 수업 안내를 담당하는 차오름학원 관계자</span></div>
+<div class="privacy-line"><strong>제공 목적</strong><span>입학 상담 및 수업 안내</span></div>
+</div></div>
+<div class="privacy-notice">※ 동의를 거부할 수 있으나, 동의하지 않을 경우 상담 신청이 제한될 수 있습니다.</div>
+<div class="button-group"><button type="button" class="next-btn" onclick="goToPage1()">동의하고 계속하기</button></div>
+</div>
+
+<div class="page" id="page1">
+<h2>입학 상담 신청</h2>
+<div class="field"><label>학생이름 <span class="required">*</span></label><input type="text" name="studentName" placeholder="학생이름을 입력해주세요"></div>
+<div class="field"><label>연락처 <span class="required">*</span></label><input type="tel" name="phone" placeholder="연락처를 입력해주세요"></div>
+<div class="field"><label>과목 <span class="required">*</span></label><select name="subject" id="subject"><option value="">-- 선택해주세요 --</option><option>차오름(국어)</option><option>차오름(사회과학)</option><option>씨엔에이논술</option></select></div>
+<div class="field"><label>학년 <span class="required">*</span></label><select name="grade" id="grade"><option value="">-- 선택해주세요 --</option><option>초2</option><option>초3</option><option>초4</option><option>초5</option><option>초6</option><option>중1</option><option>중2</option><option>중3</option><option>고1</option><option>고2</option><option>고3</option></select></div>
+<div class="field"><label>학교선택 <span class="required">*</span></label><select name="school" id="school" disabled><option value="">-- 먼저 학년을 선택해주세요 --</option></select></div>
+<div class="field"><label>소속 관 <span class="required">*</span></label><select id="branchDisplay" disabled><option value="">-- 학년/학교를 선택해주세요 --</option></select><input type="hidden" name="branch" id="branch"></div>
+<div class="field"><label>형제 재원 여부 <span class="required">*</span></label><div class="radio-group"><div class="radio-item"><input type="radio" id="siblingNo" name="sibling" value="없음"><label for="siblingNo">없음</label></div><div class="radio-item"><input type="radio" id="siblingYes" name="sibling" value="있음"><label for="siblingYes">있음</label></div></div></div>
+<div class="field hidden" id="siblingNameBox"><label>재원 중인 형제 이름</label><input type="text" name="siblingName" placeholder="형제 이름을 입력해주세요"></div>
+<div class="field"><label>희망 수업 요일 <span class="required">*</span></label><div class="help" id="dayHelp">학년을 선택해주세요.</div><div class="day-group" id="dayGroup">
+<div class="day-item"><input type="checkbox" id="mon" name="classDay" value="월"><label for="mon">월</label></div>
+<div class="day-item"><input type="checkbox" id="tue" name="classDay" value="화"><label for="tue">화</label></div>
+<div class="day-item"><input type="checkbox" id="wed" name="classDay" value="수"><label for="wed">수</label></div>
+<div class="day-item"><input type="checkbox" id="thu" name="classDay" value="목"><label for="thu">목</label></div>
+<div class="day-item"><input type="checkbox" id="fri" name="classDay" value="금"><label for="fri">금</label></div>
+<div class="day-item"><input type="checkbox" id="sat" name="classDay" value="토"><label for="sat">토</label></div>
+<div class="day-item"><input type="checkbox" id="sun" name="classDay" value="일"><label for="sun">일</label></div>
+</div></div>
+<div class="button-group"><button type="button" class="prev-btn" onclick="showPage(0)">이전 단계</button><button type="button" class="next-btn" onclick="goToPage2()">다음 단계</button></div>
+</div>
+
+<div class="page" id="page2">
+<h2>학업사항 입력</h2>
+<h3>이전 학원 정보</h3>
+<div class="field"><label>이전학원</label><input type="text" name="previousAcademy" placeholder="이전 학원 이름과 다닌 기간을 입력해주세요"></div>
+<div class="field"><label>이전 학원에서의 레벨</label><input type="text" name="previousLevel" placeholder="이전 학원에서의 레벨을 입력해주세요"></div>
+<div id="middleArea" class="hidden"><h3>중등부 학업사항</h3><div class="field"><label>최근 국어 내신 점수 <span class="required">*</span></label><input type="number" name="middleExamScore" min="0" max="100" placeholder="최근 국어 내신 점수"></div></div>
+<div id="highArea" class="hidden"><h3>고등부 학업사항</h3>
+<div class="field"><label>최근 국어 내신 점수 <span class="required">*</span></label><input type="number" name="highExamScore" min="0" max="100" placeholder="최근 국어 내신 점수"></div>
+<div class="field"><label>레벨테스트 <span class="required">*</span></label><div class="test-box"><strong>레벨테스트 진행 방법을 선택해주세요.</strong><div class="radio-group" style="margin-top:12px">
+<div class="radio-item"><input type="radio" id="testNormal" name="testType" value="레벨테스트 응시"><label for="testNormal">레벨테스트 응시</label></div>
+<div class="radio-item"><input type="radio" id="testReplace" name="testType" value="성적표로 대체"><label for="testReplace">성적표로 대체</label></div>
+</div><div class="help">※ 최근 성적표를 제출하면 레벨테스트를 대체할 수 있습니다.</div>
+<div id="scoreUploadBox" class="upload-box hidden"><label for="scoreFile" class="upload-label">📷 성적표 사진 업로드</label><input type="file" id="scoreFile" class="file-input" accept="image/*"><div id="scoreFileName" class="file-name">성적표 사진을 선택해주세요.</div></div>
+</div></div>
+<div class="field"><label>최근 국어 모의고사 등급</label><select name="mockGrade"><option value="">-- 선택해주세요 --</option><option>1등급</option><option>2등급</option><option>3등급</option><option>4등급</option><option>5등급</option><option>6등급</option><option>7등급</option><option>8등급</option><option>9등급</option><option>응시 경험 없음</option></select></div>
+</div>
+<h3>추가사항</h3><div class="field"><textarea name="additional" placeholder="학습 관련 상담 시 참고할 사항이 있다면 작성해주세요."></textarea></div>
+<div class="button-group"><button type="button" class="prev-btn" onclick="showPage(1)">이전 단계</button><button type="submit" class="submit-btn">상담 신청하기</button></div>
+<div id="loading" class="loading hidden">신청 내용을 저장하고 있습니다...</div>
+</div>
+</form>
+<div class="success" id="success"><div class="success-icon">✓</div><h2>상담 신청이 완료되었습니다.</h2><p>입력해주신 내용을 확인한 후<br>차오름학원에서 연락드리겠습니다.</p></div>
+</div></div>
+
+<script>
+// ★ Google Apps Script 웹 앱 URL을 여기에 붙여넣으세요.
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxmpOG6-199-AnNMN2g5I6yy071VqRH3IWNxXy31s-QoC1RkoYvpgmwqMEW_Y_fVyuG/exec";
+
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+const subject=$("#subject"),grade=$("#grade"),school=$("#school"),branch=$("#branch"),branchDisplay=$("#branchDisplay");
+const middleArea=$("#middleArea"),highArea=$("#highArea"),scoreUploadBox=$("#scoreUploadBox"),scoreFile=$("#scoreFile");
+
+const elementarySchools=["광명광성초","도덕초"];
+const middleSchools=["광명중","철산중","하안중","광남중","광문중","하안북중","가림중","광명북중","소하중","안서중","충현중","빛가온중"];
+const cheolsan1Schools=["광문고","광북고","진성고","광명고","명문고"];
+const haeanSchools=["운산고","광휘고","충현고","소하고"];
+
+function setBranch(v){branchDisplay.value=v;branch.value=v}
+function updateBranch(){
+  if(subject.value==="차오름(사회과학)")return setBranch("철산2관");
+  if(grade.value.startsWith("초"))return setBranch("논술관");
+  if(middleSchools.includes(school.value))return setBranch("철산2관");
+  if(cheolsan1Schools.includes(school.value))return setBranch("철산1관");
+  if(haeanSchools.includes(school.value))return setBranch("하안관");
+  branchDisplay.value="";branch.value="";
+}
+function updateDays(){
+  const v=grade.value, items=$$(".day-item");
+  items.forEach(i=>{i.classList.remove("hidden");i.querySelector("input").disabled=false});
+  if(!v){items.forEach(i=>{i.classList.add("hidden");i.querySelector("input").disabled=true;i.querySelector("input").checked=false});$("#dayHelp").textContent="학년을 선택해주세요.";return}
+  if(v.startsWith("초")){$("#sun").closest(".day-item").classList.add("hidden");$("#sun").disabled=true;$("#sun").checked=false;$("#dayHelp").textContent="희망하는 요일을 여러 개 선택할 수 있습니다. (월~토)"}
+  else{$["mon","tue","wed","thu","fri"].forEach(id=>{});["mon","tue","wed","thu","fri"].forEach(id=>{$("#"+id).disabled=true;$("#"+id).checked=false;$("#"+id).closest(".day-item").classList.add("hidden")});$("#dayHelp").textContent="희망하는 요일을 여러 개 선택할 수 있습니다. (토·일)"}
+}
+function updateAcademicArea(){
+  middleArea.classList.add("hidden");highArea.classList.add("hidden");
+  if(grade.value.startsWith("중"))middleArea.classList.remove("hidden");
+  if(grade.value.startsWith("고"))highArea.classList.remove("hidden");
+}
+function showPage(n){
+  $$(".page").forEach(p=>p.classList.remove("active"));$("#page"+n).classList.add("active");
+  $$(".progress-item").forEach((p,i)=>{p.classList.remove("active","completed");if(i<n)p.classList.add("completed");if(i===n)p.classList.add("active")});
+  scrollTo({top:0,behavior:"smooth"});
+}
+function goToPage1(){if(!$("#agreePersonal").checked)return alert("개인정보 수집 및 이용에 동의해주세요.");if(!$("#agreeThird").checked)return alert("개인정보 제3자 제공에 동의해주세요.");showPage(1)}
+function goToPage2(){
+  if(!$("#consultForm").studentName.value.trim())return alert("학생이름을 입력해주세요.");
+  if(!$("#consultForm").phone.value.trim())return alert("연락처를 입력해주세요.");
+  if(!subject.value)return alert("과목을 선택해주세요.");
+  if(!grade.value)return alert("학년을 선택해주세요.");
+  if(!school.value)return alert("학교를 선택해주세요.");
+  updateBranch();if(!branch.value)return alert("소속 관을 확인해주세요.");
+  if(!$("input[name='sibling']:checked"))return alert("형제 재원 여부를 선택해주세요.");
+  if(!$$("input[name='classDay']:checked").length)return alert("희망 수업 요일을 하나 이상 선택해주세요.");
+  updateAcademicArea();showPage(2);
+}
+grade.addEventListener("change",()=>{
+  school.innerHTML='<option value="">-- 학교를 선택해주세요 --</option>';school.disabled=false;branch.value="";branchDisplay.value="";
+  let list=grade.value.startsWith("초")?elementarySchools:grade.value.startsWith("중")?middleSchools:grade.value.startsWith("고")?[...cheolsan1Schools,...haeanSchools]:[];
+  list.forEach(n=>{let o=document.createElement("option");o.value=n;o.textContent=n;school.appendChild(o)});
+  updateAcademicArea();updateDays();
+});
+subject.addEventListener("change",updateBranch);school.addEventListener("change",updateBranch);
+$("#siblingYes").addEventListener("change",()=>$("#siblingNameBox").classList.remove("hidden"));
+$("#siblingNo").addEventListener("change",()=>{$("#siblingNameBox").classList.add("hidden");$("#siblingNameBox input").value=""});
+$("#agreeAll").addEventListener("change",e=>$$(".required-agree").forEach(x=>x.checked=e.target.checked));
+$$("input[name='testType']").forEach(x=>x.addEventListener("change",e=>{if(e.target.value==="성적표로 대체")scoreUploadBox.classList.remove("hidden");else{scoreUploadBox.classList.add("hidden");scoreFile.value=""}}));
+scoreFile.addEventListener("change",()=>$("#scoreFileName").textContent=scoreFile.files.length?`선택된 파일 : ${scoreFile.files[0].name}`:"성적표 사진을 선택해주세요.");
+async function imageToBase64(file){
+  return new Promise((resolve,reject)=>{
+    const r=new FileReader();r.onload=()=>resolve(r.result.split(",")[1]);r.onerror=reject;r.readAsDataURL(file);
+  });
+}
+$("#consultForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!GAS_URL||GAS_URL.includes("여기에_"))return alert("관리자 설정이 필요합니다. GAS_URL에 Google Apps Script 웹 앱 URL을 입력해주세요.");
+  if(grade.value.startsWith("고")){
+    const t=$("input[name='testType']:checked");
+    if(!t)return alert("레벨테스트 진행 방법을 선택해주세요.");
+    if(t.value==="성적표로 대체"&&!scoreFile.files.length)return alert("성적표 사진을 업로드해주세요.");
+  }
+  const loading=$("#loading");loading.classList.remove("hidden");$(".submit-btn").disabled=true;
+  try{
+    const f=scoreFile.files[0];
+    let scoreData=null;
+    if(f)scoreData={name:f.name,mimeType:f.type,base64:await imageToBase64(f)};
+    const data={
+      studentName:$("[name=studentName]").value.trim(),phone:$("[name=phone]").value.trim(),
+      subject:subject.value,grade:grade.value,school:school.value,branch:branch.value,
+      sibling:$("input[name=sibling]:checked")?.value||"",siblingName:$("[name=siblingName]").value.trim(),
+      classDays:Array.from($$("input[name=classDay]:checked")).map(x=>x.value),
+      previousAcademy:$("[name=previousAcademy]").value.trim(),previousLevel:$("[name=previousLevel]").value.trim(),
+      examScore:grade.value.startsWith("고")?$("[name=highExamScore]").value:$("[name=middleExamScore]").value,
+      testType:$("input[name=testType]:checked")?.value||"",mockGrade:$("[name=mockGrade]").value,
+      additional:$("[name=additional]").value.trim(),scoreFile:scoreData
+    };
+    const res=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data),redirect:"follow"});
+    const result=await res.json();
+    if(!result.ok)throw new Error(result.message||"저장에 실패했습니다.");
+    $("#page2").classList.remove("active");$(".progress").style.display="none";$("#success").style.display="block";scrollTo({top:0,behavior:"smooth"});
+  }catch(err){alert("신청 저장 중 오류가 발생했습니다.\n"+err.message)}
+  finally{loading.classList.add("hidden");$(".submit-btn").disabled=false}
+});
+updateDays();updateAcademicArea();
+</script>
+</body>
+</html>
